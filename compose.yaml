@@ -1,0 +1,9 @@
+# Per-sample sandbox for agent tools (eng review D5): no network, nothing from the host mounted.
+# A custom compose file replaces Inspect's network-disabled default, so network_mode is set explicitly.
+services:
+  default:
+    image: python:3.12-slim
+    init: true
+    command: tail -f /dev/null
+    network_mode: none
+    working_dir: /workspace

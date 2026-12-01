@@ -1,0 +1,1 @@
+{"run": "20261125-2123-1", "category": "knowledge", "source": "mmlu_pro.general", "sample_id": "288", "target": "A", "answers": {"inkling2-mini": "", "inkling2-mini-unc": ""}, "output_tokens": {"inkling2-mini": 268, "inkling2-mini-unc": 268}, "retry": {"inkling2-mini": true, "inkling2-mini-unc": true}, "audit_verdict": null, "audit_note": null}

@@ -1,0 +1,130 @@
+{
+ "n": 8,
+ "rule": "Wada combination or 2-combination chain; data-viz six checks; max worst adjacent CVD dE; slot 6 added by extend() (chain + max worst CVD dE to all slots); slot 7 added by extend() (chain + max worst CVD dE to all slots); slot 8 added by extend() (chain + max worst CVD dE to all slots)",
+ "light": {
+  "mode": "light",
+  "surface": "#fcfcfb",
+  "colors": [
+   "#006eb8",
+   "#a84222",
+   "#6450a1",
+   "#e31f26",
+   "#a36aa5",
+   "#489b6e",
+   "#bc892b",
+   "#1a7444"
+  ],
+  "names": [
+   "Blue",
+   "Brick Red",
+   "Blue Violet",
+   "Spectrum Red",
+   "Aconite Violet",
+   "Green",
+   "Khaki",
+   "Diamine Green"
+  ],
+  "wada_combinations": [
+   257,
+   322,
+   198,
+   129,
+   146
+  ],
+  "worst_adjacent_cvd_dE": 6.1,
+  "added_worst_normal_dE_to_all": 13.0,
+  "added_worst_cvd_dE_to_all": 6.1,
+  "validator_ok": true,
+  "validator": [
+   [
+    "Lightness band",
+    true,
+    "all 8 inside L 0.43\u20130.77"
+   ],
+   [
+    "Chroma floor",
+    true,
+    "all 8 >= 0.1"
+   ],
+   [
+    "CVD separation",
+    "floor",
+    "worst adjacent #bc892b\u2194#489b6e \u0394E 7.3 (protan) \u00b7 tritan 16.9"
+   ],
+   [
+    "Normal-vision floor",
+    "pass",
+    "worst adjacent #bc892b\u2194#489b6e \u0394E 15.2 (normal)"
+   ],
+   [
+    "Contrast vs surface",
+    "pass",
+    "all 8 >= 3:1"
+   ]
+  ],
+  "extended_from": 7
+ },
+ "dark": {
+  "mode": "dark",
+  "surface": "#1a1a19",
+  "colors": [
+   "#006eb8",
+   "#ae5224",
+   "#a36aa5",
+   "#e31f26",
+   "#00939b",
+   "#bc892b",
+   "#1a7444",
+   "#d46d7a"
+  ],
+  "names": [
+   "Blue",
+   "Burnt Sienna",
+   "Aconite Violet",
+   "Spectrum Red",
+   "Peacock Blue",
+   "Khaki",
+   "Diamine Green",
+   "Old Rose"
+  ],
+  "wada_combinations": [
+   257,
+   286,
+   129,
+   146,
+   265
+  ],
+  "worst_adjacent_cvd_dE": 4.5,
+  "added_worst_normal_dE_to_all": 11.1,
+  "added_worst_cvd_dE_to_all": 5.3,
+  "validator_ok": true,
+  "validator": [
+   [
+    "Lightness band",
+    true,
+    "all 8 inside L 0.48\u20130.67"
+   ],
+   [
+    "Chroma floor",
+    true,
+    "all 8 >= 0.1"
+   ],
+   [
+    "CVD separation",
+    "pass",
+    "worst adjacent #d46d7a\u2194#1a7444 \u0394E 9.2 (protan) \u00b7 tritan 11.4"
+   ],
+   [
+    "Normal-vision floor",
+    "pass",
+    "worst adjacent #a36aa5\u2194#ae5224 \u0394E 16.6 (normal)"
+   ],
+   [
+    "Contrast vs surface",
+    "pass",
+    "all 8 >= 3:1"
+   ]
+  ],
+  "extended_from": 7
+ }
+}

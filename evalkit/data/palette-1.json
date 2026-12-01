@@ -1,0 +1,88 @@
+{
+ "n": 1,
+ "rule": "Wada combination or 2-combination chain; data-viz six checks; max worst adjacent CVD dE",
+ "light": {
+  "mode": "light",
+  "surface": "#fcfcfb",
+  "colors": [
+   "#0093a5"
+  ],
+  "names": [
+   "Cerulian Blue"
+  ],
+  "wada_combinations": [
+   1
+  ],
+  "worst_adjacent_cvd_dE": 99.0,
+  "validator_ok": true,
+  "validator": [
+   [
+    "Lightness band",
+    true,
+    "all 1 inside L 0.43\u20130.77"
+   ],
+   [
+    "Chroma floor",
+    true,
+    "all 1 >= 0.1"
+   ],
+   [
+    "CVD separation",
+    "pass",
+    "n/a"
+   ],
+   [
+    "Normal-vision floor",
+    "pass",
+    "n/a"
+   ],
+   [
+    "Contrast vs surface",
+    "pass",
+    "all 1 >= 3:1"
+   ]
+  ]
+ },
+ "dark": {
+  "mode": "dark",
+  "surface": "#1a1a19",
+  "colors": [
+   "#0093a5"
+  ],
+  "names": [
+   "Cerulian Blue"
+  ],
+  "wada_combinations": [
+   1
+  ],
+  "worst_adjacent_cvd_dE": 99.0,
+  "validator_ok": true,
+  "validator": [
+   [
+    "Lightness band",
+    true,
+    "all 1 inside L 0.48\u20130.67"
+   ],
+   [
+    "Chroma floor",
+    true,
+    "all 1 >= 0.1"
+   ],
+   [
+    "CVD separation",
+    "pass",
+    "n/a"
+   ],
+   [
+    "Normal-vision floor",
+    "pass",
+    "n/a"
+   ],
+   [
+    "Contrast vs surface",
+    "pass",
+    "all 1 >= 3:1"
+   ]
+  ]
+ }
+}

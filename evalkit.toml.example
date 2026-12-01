@@ -1,0 +1,13 @@
+# evalkit machine settings. Copy to evalkit.toml (gitignored) and keep only the lines you change.
+# Environment variables (EVALKIT_*) still win over this file. Check the result: python -m evalkit.run --show-config
+
+# llama_server = '/home/you/Dump/Tools/llama.cpp/build/bin/llama-server'
+# llama_server_master = '/home/you/Dump/Tools/llama.cpp-master/build/bin/llama-server'   # Inkling's arch
+# cuda_lib = '/home/you/cuda-12.9/lib64'
+# memguard = '/home/you/.local/bin/memguard'
+# gguf_dir = '/home/you/Dump/Models/gguf'
+# hf_hub = '/home/you/Dump/Models/huggingface/hub'
+# results_dir = '/home/you/Desktop/Eval Lab/results'
+# port = 8093
+# memguard_ram = 10        # GiB free RAM (plus memguard's 6 GiB reserve) to wait for before starting
+# default_pool = 32768     # shared cache tokens for --parallel when a model has no pool

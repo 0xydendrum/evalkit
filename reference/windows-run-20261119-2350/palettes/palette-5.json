@@ -1,0 +1,106 @@
+{
+ "n": 5,
+ "rule": "Wada combination or 2-combination chain; data-viz six checks; max worst adjacent CVD dE",
+ "light": {
+  "mode": "light",
+  "surface": "#fcfcfb",
+  "colors": [
+   "#006eb8",
+   "#a84222",
+   "#6450a1",
+   "#e31f26",
+   "#a36aa5"
+  ],
+  "names": [
+   "Blue",
+   "Brick Red",
+   "Blue Violet",
+   "Spectrum Red",
+   "Aconite Violet"
+  ],
+  "wada_combinations": [
+   257,
+   322
+  ],
+  "worst_adjacent_cvd_dE": 17.2,
+  "validator_ok": true,
+  "validator": [
+   [
+    "Lightness band",
+    true,
+    "all 5 inside L 0.43\u20130.77"
+   ],
+   [
+    "Chroma floor",
+    true,
+    "all 5 >= 0.1"
+   ],
+   [
+    "CVD separation",
+    "pass",
+    "worst adjacent #a36aa5\u2194#e31f26 \u0394E 17.2 (deutan) \u00b7 tritan 19.1"
+   ],
+   [
+    "Normal-vision floor",
+    "pass",
+    "worst adjacent #a36aa5\u2194#e31f26 \u0394E 19.8 (normal)"
+   ],
+   [
+    "Contrast vs surface",
+    "pass",
+    "all 5 >= 3:1"
+   ]
+  ]
+ },
+ "dark": {
+  "mode": "dark",
+  "surface": "#1a1a19",
+  "colors": [
+   "#006eb8",
+   "#ae5224",
+   "#a36aa5",
+   "#e31f26",
+   "#00939b"
+  ],
+  "names": [
+   "Blue",
+   "Burnt Sienna",
+   "Aconite Violet",
+   "Spectrum Red",
+   "Peacock Blue"
+  ],
+  "wada_combinations": [
+   257,
+   286
+  ],
+  "worst_adjacent_cvd_dE": 16.3,
+  "validator_ok": true,
+  "validator": [
+   [
+    "Lightness band",
+    true,
+    "all 5 inside L 0.48\u20130.67"
+   ],
+   [
+    "Chroma floor",
+    true,
+    "all 5 >= 0.1"
+   ],
+   [
+    "CVD separation",
+    "pass",
+    "worst adjacent #a36aa5\u2194#ae5224 \u0394E 16.3 (deutan) \u00b7 tritan 11.4"
+   ],
+   [
+    "Normal-vision floor",
+    "pass",
+    "worst adjacent #a36aa5\u2194#ae5224 \u0394E 16.6 (normal)"
+   ],
+   [
+    "Contrast vs surface",
+    "pass",
+    "all 5 >= 3:1"
+   ]
+  ]
+ }
+}

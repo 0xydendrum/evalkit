@@ -1,0 +1,106 @@
+{
+ "n": 3,
+ "rule": "Wada combination or 2-combination chain; data-viz six checks; max worst adjacent CVD dE; slot 2 added by extend() (chain + max worst CVD dE to all slots); slot 3 added by extend() (chain + max worst CVD dE to all slots)",
+ "light": {
+  "mode": "light",
+  "surface": "#fcfcfb",
+  "colors": [
+   "#0093a5",
+   "#e31f26",
+   "#bc892b"
+  ],
+  "names": [
+   "Cerulian Blue",
+   "Spectrum Red",
+   "Khaki"
+  ],
+  "wada_combinations": [
+   1,
+   257,
+   129
+  ],
+  "worst_adjacent_cvd_dE": 6.8,
+  "added_worst_normal_dE_to_all": 19.4,
+  "added_worst_cvd_dE_to_all": 6.8,
+  "validator_ok": true,
+  "validator": [
+   [
+    "Lightness band",
+    true,
+    "all 3 inside L 0.43\u20130.77"
+   ],
+   [
+    "Chroma floor",
+    true,
+    "all 3 >= 0.1"
+   ],
+   [
+    "CVD separation",
+    "floor",
+    "worst adjacent #bc892b\u2194#e31f26 \u0394E 6.8 (deutan) \u00b7 tritan 15.7"
+   ],
+   [
+    "Normal-vision floor",
+    "pass",
+    "worst adjacent #bc892b\u2194#e31f26 \u0394E 19.4 (normal)"
+   ],
+   [
+    "Contrast vs surface",
+    "pass",
+    "all 3 >= 3:1"
+   ]
+  ],
+  "extended_from": 2
+ },
+ "dark": {
+  "mode": "dark",
+  "surface": "#1a1a19",
+  "colors": [
+   "#0093a5",
+   "#e31f26",
+   "#bc892b"
+  ],
+  "names": [
+   "Cerulian Blue",
+   "Spectrum Red",
+   "Khaki"
+  ],
+  "wada_combinations": [
+   1,
+   257,
+   129
+  ],
+  "worst_adjacent_cvd_dE": 6.8,
+  "added_worst_normal_dE_to_all": 19.4,
+  "added_worst_cvd_dE_to_all": 6.8,
+  "validator_ok": true,
+  "validator": [
+   [
+    "Lightness band",
+    true,
+    "all 3 inside L 0.48\u20130.67"
+   ],
+   [
+    "Chroma floor",
+    true,
+    "all 3 >= 0.1"
+   ],
+   [
+    "CVD separation",
+    "floor",
+    "worst adjacent #bc892b\u2194#e31f26 \u0394E 6.8 (deutan) \u00b7 tritan 15.7"
+   ],
+   [
+    "Normal-vision floor",
+    "pass",
+    "worst adjacent #bc892b\u2194#e31f26 \u0394E 19.4 (normal)"
+   ],
+   [
+    "Contrast vs surface",
+    "pass",
+    "all 3 >= 3:1"
+   ]
+  ],
+  "extended_from": 2
+ }
+}

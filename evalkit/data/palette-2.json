@@ -1,0 +1,100 @@
+{
+ "n": 2,
+ "rule": "Wada combination or 2-combination chain; data-viz six checks; max worst adjacent CVD dE; slot 2 added by extend() (chain + max worst CVD dE to all slots)",
+ "light": {
+  "mode": "light",
+  "surface": "#fcfcfb",
+  "colors": [
+   "#0093a5",
+   "#e31f26"
+  ],
+  "names": [
+   "Cerulian Blue",
+   "Spectrum Red"
+  ],
+  "wada_combinations": [
+   1,
+   257
+  ],
+  "worst_adjacent_cvd_dE": 17.7,
+  "added_worst_normal_dE_to_all": 33.0,
+  "added_worst_cvd_dE_to_all": 17.7,
+  "validator_ok": true,
+  "validator": [
+   [
+    "Lightness band",
+    true,
+    "all 2 inside L 0.43\u20130.77"
+   ],
+   [
+    "Chroma floor",
+    true,
+    "all 2 >= 0.1"
+   ],
+   [
+    "CVD separation",
+    "pass",
+    "worst adjacent #e31f26\u2194#0093a5 \u0394E 17.7 (deutan) \u00b7 tritan 35.7"
+   ],
+   [
+    "Normal-vision floor",
+    "pass",
+    "worst adjacent #e31f26\u2194#0093a5 \u0394E 33.0 (normal)"
+   ],
+   [
+    "Contrast vs surface",
+    "pass",
+    "all 2 >= 3:1"
+   ]
+  ],
+  "extended_from": 1
+ },
+ "dark": {
+  "mode": "dark",
+  "surface": "#1a1a19",
+  "colors": [
+   "#0093a5",
+   "#e31f26"
+  ],
+  "names": [
+   "Cerulian Blue",
+   "Spectrum Red"
+  ],
+  "wada_combinations": [
+   1,
+   257
+  ],
+  "worst_adjacent_cvd_dE": 17.7,
+  "added_worst_normal_dE_to_all": 33.0,
+  "added_worst_cvd_dE_to_all": 17.7,
+  "validator_ok": true,
+  "validator": [
+   [
+    "Lightness band",
+    true,
+    "all 2 inside L 0.48\u20130.67"
+   ],
+   [
+    "Chroma floor",
+    true,
+    "all 2 >= 0.1"
+   ],
+   [
+    "CVD separation",
+    "pass",
+    "worst adjacent #e31f26\u2194#0093a5 \u0394E 17.7 (deutan) \u00b7 tritan 35.7"
+   ],
+   [
+    "Normal-vision floor",
+    "pass",
+    "worst adjacent #e31f26\u2194#0093a5 \u0394E 33.0 (normal)"
+   ],
+   [
+    "Contrast vs surface",
+    "pass",
+    "all 2 >= 3:1"
+   ]
+  ],
+  "extended_from": 1
+ }
+}
