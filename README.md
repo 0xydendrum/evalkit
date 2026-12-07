@@ -1,36 +1,96 @@
-# evalkit 2.4.0: a local LLM benchmark harness that checks its own instrument
+# evalkit
 
-evalkit runs 18 categories of benchmark questions against local models (llama.cpp servers, Inspect AI), scores them and
-writes an HTML report plus a metrics page. Version 2.4 adds checks on the measuring instrument itself: a grader audit
-(every scorer gets a correct answer, an empty reply and a wrong answer), paired model-vs-model statistics that say when
-a comparison is settled, and a hidden-question probe for multiple-choice shortcuts. Results of the 1,981-question run:
-[ROADMAP-2.4.md](ROADMAP-2.4.md). Changes: [CHANGELOG.md](CHANGELOG.md).
+[![Version](https://img.shields.io/badge/version-v2.4.0-blue)](CHANGELOG.md)
+[![Categories](https://img.shields.io/badge/categories-18_evaluation_categories-green)](evalkit/README.md)
+[![Stack](https://img.shields.io/badge/stack-Inspect_AI_%2B_llama.cpp-orange)](#quick-start)
+[![Self-Audited](https://img.shields.io/badge/self--audited-instrument_checks_built--in-purple)](#instrument-self-verification-v24)
 
-Built by [0xydendrum](https://github.com/0xydendrum): I designed, directed and verified it; AI coding agents (Claude
-models and a local Qwen model) wrote most of the code. Paths in the config example are placeholders for your machine.
+**evalkit** is an automated, self-verifying local LLM evaluation harness that orchestrates `llama-server` (`llama.cpp`) lifecycles and `Inspect AI` task execution across **18 benchmark categories** (including Docker-sandboxed `coding` and `data_analysis`). It scores model responses, computes statistical metrics, and generates self-contained interactive HTML reports (`report.html`) alongside a statistical metrics dossier (`metrics.html`).
 
-## eval-lab (setup notes)
+Standard local leaderboards often silently mislead: broken regex/exact-match scorers, unresolved pairwise noise, MCQ option-only shortcuts, and streaming logprob drift can inflate or deflate scores without warning. **evalkit 2.4** builds six instrument-integrity checks directly into the harness (validated on a 1,981-question study; see [ROADMAP-2.4.md](ROADMAP-2.4.md)) so you can trust the measurement before trusting the model.
 
-> **Running benchmarks? Start at [evalkit/README.md](evalkit/README.md)** (first run, commands, errors, troubleshooting),
-> or type `/eval-lab` in Claude Code. evalkit starts and stops its own llama-server per model; the hand-started server
-> below is the original T1 smoke-test setup, not needed for evalkit. How to make evalkit better: [DX-NOTES.md](DX-NOTES.md).
+Built by [0xydendrum](https://github.com/0xydendrum): designed, directed, and verified by hand; AI coding agents (Claude models and a local Qwen model) wrote most of the code. Paths in configuration examples are placeholders for your machine.
 
-Local evaluation lab from a 2026-11-18 design doc (private). Task T1 status below.
+## Instrument Self-Verification (v2.4)
 
-## Installed (2026-11-18)
-- Docker (native, `sudo systemctl start docker`).
-- Python venv `.venv` (Python 3.12.10) with inspect_ai 0.3.291 and openai 3.55.1.
-- llama-server API key in `.secrets/llama_api_key` (only the user's account can read it; never commit).
+The ai-evals research library's main finding: check the measuring instrument before trusting the measurement. These probes verify the harness itself, not the model:
 
-## Model server
-`.\start_server.ps1` — Gemma 4 26B-A4B on 127.0.0.1:8091 with `--alias local --jinja --api-key-file .secrets\llama_api_key -np 4 -c 65536 -ngl 99 --n-cpu-moe 18`
-(the Unsloth llama-server build needs torch\lib on PATH, or it silently runs on CPU; the script sets it).
+1. **Deterministic Scorer Self-Audit (`--audit`)** — Every source's real scorer gets three crafted replies per item without a GPU: the reference must pass, an empty reply and a wrong answer must fail. First run found 4 of 54 sources defective; after fixes, 0 defects remain.
+2. **Paired Statistical Resolution (`stats.py`)** — The Model vs model table adds Holm p (Holm-Bonferroni over all pairs), a 95% CI of the accuracy gap (paired bootstrap resampling sources), Items to resolve (McNemar paired sample size at 80% power), and a verdict: resolved only when Holm p < 0.05 and the CI excludes 0.
+3. **Hidden-Question Option-Only Shortcut Probe (`--blind`)** — Multiple-choice items are rerun with the question hidden; a source whose blind accuracy's 95% interval sits above chance can be answered from options alone. Blind rows never enter a score.
+4. **Server Logprob Integrity Probe (`lpcheck.py`)** — At the start of every model, 8 identical multiple-choice requests at the run's own slot count are scored through `letter_confidence`; flags disagreeing answers, letter-confidence spread over 0.02, and generated tokens without a logprob record.
+5. **Cross-Run Rerun Stability (`--compare runs/A,runs/B`)** — Per model, accuracy per run over items scored in all runs, the spread in points, flipped items, and a warning when catalog versions differ.
+6. **Typed Error Attribution & Provenance** — Every errored row records `error_kind` (server / sandbox / grader / other); `run.json` records each model's GGUF sha256, llama-server build, GPUs/driver, and `/props` chat template sha256.
 
-## Smoke tests
-- `.\run_smoke.ps1 smoke_model.py` — Inspect -> llama-server with native tool calling. PASSED 2026-11-18 (add(17, 25) called, accuracy 1.0).
-- `.\run_smoke.ps1 smoke_docker.py` — bash tool inside the Docker sandbox (compose.yaml, network_mode none), scored by reading the file in the container. PASSED 2026-11-18 (Docker 29.9.3: model ran `echo 42 > /workspace/answer.txt`, scorer read 42 back in the container, accuracy 1.0; a `--network none` container gets "Network is unreachable"). Needs Docker Desktop running.
-- Harmless on Linux: Inspect warns "Control server failed to start ... no attribute 'AF_UNIX'"; evals still run.
+## Quick Start
 
-T1 is done.
+From the repository root:
 
-Logs are written as JSON to `logs/` (publish gate rule: never publish `.eval` archives).
+```bash
+# 5-minute end-to-end verification (2 questions, smallest model, no Docker):
+.venv/bin/python -m evalkit.run --models gemma-e2b --categories fresh_puzzles --length 2 --yes
+
+# Prefetch all datasets ahead of time (no GPU needed):
+.venv/bin/python -m evalkit.run --prefetch --categories all
+```
+
+Open the `Report:` path printed by the run (also copied to the Desktop `Eval Lab/results` folder).
+
+## Core CLI Workflow
+
+```bash
+# Interactive menu (needs a terminal):
+.venv/bin/python -m evalkit.run
+
+# Non-interactive evaluation:
+.venv/bin/python -m evalkit.run --models qwen35-9b,gemma-12b --categories coding --length quick --yes
+
+# List models, categories, lengths (--list-json for scripts):
+.venv/bin/python -m evalkit.run --list
+
+# Estimate minutes per length:
+.venv/bin/python -m evalkit.run --estimate --models all --categories all
+
+# Parallel probe (slot cap + pool selection):
+.venv/bin/python -m evalkit.parallel_probe --models qwen35-9b --dense 32 --moe 16 --kv q8_0
+
+# Background run steering:
+.venv/bin/python -m evalkit.run --models all --categories all --length quick --detach
+.venv/bin/python -m evalkit.run --status            # models done, current model, ETA, warnings (--json too)
+.venv/bin/python -m evalkit.run --skip qwen38-27b   # skip a queued model (read between models)
+.venv/bin/python -m evalkit.run --finish            # stop after the current model; report written as usual
+
+# Instrument checks (2.4):
+.venv/bin/python -m evalkit.run --audit                          # scorer self-audit; no GPU
+.venv/bin/python -m evalkit.run --models qwen35-4b --categories all --length quick --blind --detach   # + blind probe
+.venv/bin/python -m evalkit.run --compare runs/A,runs/B          # rerun stability
+
+# Rebuild report + metrics:
+.venv/bin/python -m evalkit.run --report runs/<run_id> [--publish]
+```
+
+**Publish gate rule:** raw `.eval` archives are never published. `--publish` requires `--report runs/<run id>`.
+
+## Output Artifacts & Interactive Reports
+
+Each run writes to `runs/<run id>/`:
+
+- `report.html` — Self-contained HTML report (no network), light and dark themes, phone-width friendly.
+- `metrics.html` — Statistical metrics dossier (M1–M7).
+- `results.jsonl` — One row per question.
+- `items.jsonl` — Full prompt, every reply, answer, target, and grader reason per question (the report's Items index).
+- `run.json` — Every setting, updated as each model starts and ends (status, pid, current model, git commit); `result.json` lands at the end.
+
+## Repository Documentation Map
+
+| Document | Purpose |
+|---|---|
+| [evalkit/README.md](evalkit/README.md) | Full operator manual, commands, errors, troubleshooting |
+| [REPORT-RULEBOOK.md](REPORT-RULEBOOK.md) | HTML report layout, Chart.js & Wada accessible color specification |
+| [DX-NOTES.md](DX-NOTES.md) | CLI & agent DX specification |
+| [ROADMAP-2.4.md](ROADMAP-2.4.md) | The 15 build loops and live-run findings |
+| [metrics/PREREG-2026-11-19.md](metrics/PREREG-2026-11-19.md) | Preregistered metric definitions and decision rules |
+| [metrics/AUDIT-2026-11-19.md](metrics/AUDIT-2026-11-19.md) | Metrics audit notes |
+| [CHANGELOG.md](CHANGELOG.md) | Version history and serving changes |
+| [evalkit.toml.example](evalkit.toml.example) | Machine-local configuration template |
+| [requirements-lock.txt](requirements-lock.txt) | Pinned Python packages |
